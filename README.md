@@ -31,8 +31,9 @@ The script starts the collector, the Ryu application and the scenario, checks th
 
 ## Notes on this release
 
-- Run records, data sets and trained models are not included because of their size. The design documents of the experiments and the decision logs are available from the authors on request.
-- Without testbed records, 317 tests pass and 3 are skipped. Two tests were adapted to this release: one no longer expects the testbed notes (`stand/README.md`), which are not included, and two stubs of the response tests accept a keyword argument that the candidate generator received before the freeze.
+- Run records, data sets and trained models are not included because of their size.
+- The fresh runs come from later live series of the testbed. The code that recorded them, including the attack episodes that stop and return in the stress set, is not included; the fresh-run test works on the recorded data sets.
+- Without testbed records, 317 tests pass and 3 are skipped. Three tests were adapted to this release. One no longer expects the testbed notes (`stand/README.md`), which are not included, and two stubs of the response tests accept a keyword argument that the candidate generator received before the freeze.
 - In three configurations of the parameter study of the response module, the first comment line was shortened.
 
 ## License
