@@ -39,6 +39,7 @@ The data sets of the main and scaled series and of the three sets recorded later
 - The fresh runs come from later live series of the testbed. The code that recorded them, including the attack episodes that stop and return in the stress set, is not included; the fresh-run test works on the recorded data sets, which are in the Zenodo record.
 - Without testbed records, 317 tests pass and 3 are skipped. Three tests were adapted to this release. One no longer expects the testbed notes (`stand/README.md`), which are not included, and two stubs of the response tests accept a keyword argument that the candidate generator received before the freeze.
 - In three configurations of the parameter study of the response module, the first comment line was shortened.
+- Some comments and messages are in Russian, and some refer to internal notes (ЗАПУСК.md, docs/, stand/README.md) that are not part of this release.
 
 ## License
 
