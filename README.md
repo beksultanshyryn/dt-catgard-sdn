@@ -29,10 +29,14 @@ A testbed run also needs Mininet 2.3.0, Open vSwitch 3.3.9 with the kernel datap
 
 The script starts the collector, the Ryu application and the scenario, checks the recording and builds the data set of the run; its header lists the options. `dtcg build-dataset --runs-dir <directory of the runs>` builds the data set of a series, and the other `dtcg` commands train, evaluate and replay the models on it with the configurations in `configs/`.
 
+## Data
+
+The data sets of the main and scaled series and of the three sets recorded later for independent testing (fresh runs, repeats and stress runs) are openly available in Zenodo at https://doi.org/10.5281/zenodo.25326946 under the CC BY 4.0 license. The README of the record describes the format, the splits and the quality checks.
+
 ## Notes on this release
 
-- Run records, data sets and trained models are not included because of their size.
-- The fresh runs come from later live series of the testbed. The code that recorded them, including the attack episodes that stop and return in the stress set, is not included; the fresh-run test works on the recorded data sets.
+- Run records and trained models are not included because of their size.
+- The fresh runs come from later live series of the testbed. The code that recorded them, including the attack episodes that stop and return in the stress set, is not included; the fresh-run test works on the recorded data sets, which are in the Zenodo record.
 - Without testbed records, 317 tests pass and 3 are skipped. Three tests were adapted to this release. One no longer expects the testbed notes (`stand/README.md`), which are not included, and two stubs of the response tests accept a keyword argument that the candidate generator received before the freeze.
 - In three configurations of the parameter study of the response module, the first comment line was shortened.
 
