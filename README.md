@@ -4,6 +4,6 @@ Code of closed-loop series 1 of the DT-CATGARD experiments. In this series the d
 
 The loop is `src/dt_catgard/pipeline/closed_loop.py`, run by `stand/scripts/closed_loop.py`; `stand/scripts/closed_loop_eval.py` evaluates the paired runs. The rest of the experiments, the installation and the use are described on branch `main`.
 
-Run records, data sets and trained models are not included. Without testbed records the unit tests pass. One of them no longer expects the testbed notes (`stand/README.md`), which are not included, and in three configurations of the parameter study of the response module the first comment line was shortened.
+Run records, data sets and trained models are not included. Without testbed records the unit tests pass. One of them no longer expects the testbed notes (`stand/README.md`), which are not included, and in three configurations of the parameter study of the response module the first comment line was shortened. Some comments and messages are in Russian, and some refer to internal notes (ЗАПУСК.md, stand/README.md) that are not part of this release.
 
 The code is under the MIT license (`LICENSE`).
