@@ -1,0 +1,99 @@
+# DT-CATGARD — параметры по тексту диссертации.
+# Значения, которых в тексте нет, помечены ASSUMPTION: это настройки данной
+# реализации, а не параметры или результаты диссертации.
+
+seed: 0
+
+telemetry:
+  tick_ms: 100        # Δ, разд. 2.2, табл. 2.1
+  window: 20          # T = 20 тактов = 2 с
+  horizon: 3          # τ = 3 такта = 300 мс
+
+twin:
+  alpha: 0.6          # ASSUMPTION: α в (2.2)
+  kappa_s: 0.5        # ASSUMPTION: κ в (2.3), с
+  max_skew_ms: 1.0    # разд. 2.2: отклонение метки времени > 1 мс -> карантин
+  max_fill_ticks: 2   # разд. 2.2: последнее значение не более двух тактов, затем маска
+  freshness_min: 0.6  # ASSUMPTION: эксплуатационный предел актуальности (при отставании 300 мс автоматизация блокируется, табл. 3.7)
+  deadline_ms: 50     # ASSUMPTION: срок прихода сообщения после конца такта
+
+data:
+  dataset: synthetic_fig3_1
+  generator:
+    topology: fig3_1
+    n_runs: 30                 # ASSUMPTION: объём синтетики; 800 000 наблюдений табл. 2.3 = 80 000 с
+    ticks_per_run: 27000       # 45 мин на запуск -> 810 000 тактов до удаления прогрева
+    warmup_s: 30               # ASSUMPTION: длительность прогрева в тексте не указана
+    flows_per_s: [50, 100]     # табл. 2.4, малый масштаб
+    mean_flow_duration_s: [5, 30]  # табл. 2.4
+    normal_gap_s: [30, 90]     # ASSUMPTION
+    attack_duration_s: [20, 60]  # ASSUMPTION
+    tcam_capacity: 20000       # ASSUMPTION: flow_limit таблицы OVS
+    controller_capacity_msgs: 2500  # ASSUMPTION
+    idle_timeout_s: 10         # ASSUMPTION
+    measurement_noise: 0.05    # ASSUMPTION
+    loss_prob: 0.005           # ASSUMPTION
+    skew_prob: 0.001           # ASSUMPTION
+  split: {train: 0.7, val: 0.1, test: 0.2, purge: true}   # табл. 2.3; зазор между частями — ASSUMPTION
+  scaling: {signed_log: true, clip: null}                # z-нормировка по обучающей части; signed_log — ASSUMPTION
+  smote: {enabled: true, ratio: 0.5, k: 5}               # SMOTE только на обучающей части; ratio, k — ASSUMPTION
+
+model:                 # рис. 3.3: hidden 128, 4 головы, dropout 0.1, TCN 128 / k=3, BiLSTM 128, внимание 128
+  hidden_dim: 128
+  num_heads: 4
+  gat_layers: 2
+  gat_dropout: 0.1
+  readout: meanmax     # ASSUMPTION
+  tcn_channels: 128
+  tcn_kernel_size: 3
+  tcn_dilations: [1, 2, 4]   # ASSUMPTION
+  bilstm_hidden: 128
+  bilstm_layers: 1           # ASSUMPTION
+  attn_dim: 128
+  dropout: 0.1               # ASSUMPTION
+  forecast_hidden: 128       # ASSUMPTION
+  use_twin_state: true
+  use_graph: true
+  use_attention: true
+
+train:
+  lr: 0.001            # рис. 3.3, AdamW
+  weight_decay: 0.0001 # рис. 3.3
+  epochs: 30           # разд. 3.1
+  batch_size: 128      # ASSUMPTION
+  grad_clip: 1.0       # ASSUMPTION
+  focal_gamma: 2.0     # ASSUMPTION (2.7)
+  lambda_f: 0.5        # ASSUMPTION (2.7)
+  lambda_g: 1.0e-6     # ASSUMPTION (2.7)
+  lambda_z: 0.5        # ASSUMPTION (2.8)
+  forecast_weight: 1.0 # ASSUMPTION
+  fpr_limit: 0.01      # выбор эпохи: macro-F1 при FPR <= 1 %
+  seeds: 30            # разд. 2.6: 30 запусков с фиксированными seed
+
+calibration:
+  ece_bins: 15         # ASSUMPTION
+  eps_percentile: 99.0 # (2.10)
+
+ensemble:
+  size: 5              # ASSUMPTION
+
+risk:                  # ASSUMPTION: I_k, C_asset и пороги в тексте не приведены
+  impact: {DDoS: 0.8, FlowTableSaturation: 0.7, ControlPlaneFlood: 1.0, PolicyViolation: 0.6}
+  asset_by_role: {controller: 1.0, switch: 0.8, host: 0.5}
+  asset_overrides: {h5: 1.0, h6: 1.0}
+  theta_r: 0.4
+  theta_high: 0.7
+
+response:              # разд. 3.5: популяция 60, 20 поколений, кроссовер 0.9, мутация 1/m; ρ = 0.85 (2.16)
+  population: 60
+  generations: 20
+  crossover: 0.9
+  mutation: 1/m
+  rho: 0.85
+  replay_margin: 0.05
+  lambda_c: 0.1              # ASSUMPTION
+  min_legit_fraction: 0.8    # ASSUMPTION
+  dwell_s: 2.0               # (2.18)
+  hysteresis_sigma: 2.0      # (2.18)
+  max_changes_per_min: 6     # ASSUMPTION
+  template_timeout_s: 10.0   # ASSUMPTION
