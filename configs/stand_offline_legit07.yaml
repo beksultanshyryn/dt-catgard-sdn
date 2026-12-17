@@ -1,0 +1,5 @@
+# Parameter study of the response module (declared 18.10.2026):
+# one value changed against stand_offline.yaml, for `dtcg response-stand` on the recorded states only.
+extends: stand_offline.yaml
+response:
+  min_legit_fraction: 0.7
